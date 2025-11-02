@@ -1,0 +1,82 @@
+
+/* ===== Layout y paleta ===== */
+:root{
+  --sidebar-w: 256px;
+  --sidebar-bg: #3a2317;
+  --sidebar-border: rgba(255,255,255,.08);
+  --sidebar-hover: rgba(255,255,255,.10);
+  --accent: #4E2A1A;
+  --bg: #f8f8f8;
+  --text: #2a2a2a;
+}
+
+html,body{height:100%}
+body{
+  margin:0; background:var(--bg); color:var(--text);
+  font-family: Outfit, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+}
+
+/* ===== Sidebar fijo ===== */
+.sidebar{
+  position:fixed; inset:0 auto 0 0; width:var(--sidebar-w);
+  background:var(--sidebar-bg); color:#fff; display:flex; flex-direction:column;
+  box-shadow:4px 0 16px rgba(0,0,0,.35); z-index:1000;
+  border-right:1px solid rgba(0,0,0,.45);
+}
+
+/* Brand (logo + título) */
+.sidebar .brand{
+  display:flex; align-items:center; gap:.75rem;
+  padding:14px 16px; border-bottom:1px solid var(--sidebar-border);
+  position:sticky; top:0; background:var(--sidebar-bg); z-index:1;
+}
+.sidebar .brand-title{line-height:1}
+.sidebar .brand-title strong{display:block; font-size:1.05rem}
+.sidebar .brand-title small{opacity:.75; font-size:.8rem}
+
+/* Menú */
+.sidebar .menu{
+  padding:8px; overflow:auto; height:calc(100vh - 64px); /* 64 ~ alto del brand */
+  scrollbar-width:thin;
+}
+.sidebar .menu-item{
+  display:flex; align-items:center; gap:.6rem;
+  text-decoration:none; color:#fff; padding:10px 12px; border-radius:10px;
+  transition:background .15s ease; position:relative;
+}
+.sidebar .menu-item img{width:22px;height:22px; filter:brightness(0) invert(1)}
+.sidebar .menu-item span{font-weight:500}
+
+/* Hover + activo */
+.sidebar .menu-item:hover{ background:var(--sidebar-hover) }
+.sidebar .menu-item.active{
+  background:var(--sidebar-hover);
+}
+.sidebar .menu-item.active::before{
+  content:""; position:absolute; left:0; top:8px; bottom:8px; width:3px;
+  background:#fff; border-radius:2px;
+}
+
+/* ===== Contenido principal (empujado) ===== */
+.wrap{ max-width:1400px; padding:24px; margin-left:var(--sidebar-w) }
+
+/* ===== Tarjetas / KPIs (lo que ya tenías) ===== */
+.card{
+  background:#fff; border:1px solid #e5e7eb; border-radius:12px;
+  box-shadow:0 10px 24px -6px rgba(0,0,0,.15); padding:16px 20px;
+}
+.kpi-label{font-size:.85rem;color:#6b7280}
+.kpi-value{font-weight:600;font-size:1.5rem}
+.kpi-danger{color:#dc2626}
+
+/* ===== Responsive ===== */
+@media (max-width: 900px){
+  :root{ --sidebar-w: 220px; }
+  .wrap{ padding:18px; }
+}
+@media (max-width: 640px){
+  :root{ --sidebar-w: 0px; }
+  .sidebar{ transform:translateX(-100%); transition:transform .2s ease; }
+  .sidebar.is-open{ transform:none; }
+  .wrap{ margin-left:0; }
+}

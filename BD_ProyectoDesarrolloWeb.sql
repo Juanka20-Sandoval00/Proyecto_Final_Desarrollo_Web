@@ -1,0 +1,3 @@
+-- Coloca aquí tu script completo. Este archivo es un placeholder en el ZIP.
+-- Nombre de BD esperado por el proyecto:
+--   BD_ProyectoDesarrolloWeb

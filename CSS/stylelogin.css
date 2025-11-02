@@ -1,0 +1,66 @@
+/* ===== Bonanza UI – Auth (único CSS) ===== */
+:root{
+  /* Paleta Bonanza */
+  --cowboy-brown-900:#4E2A1A;
+  --cowboy-brown-700:#6B3B23;
+  --cowboy-brown-500:#8A4B2A;
+  --bone-50:#FFF9F4;
+  --bone-200:#F3E6DA;
+  --ink-900:#1B1411;
+
+  /* Dimensiones / sombras */
+  --radius-lg:18px;
+  --radius-md:12px;
+  --radius-sm:8px;
+  --shadow-sm:0 4px 12px rgba(0,0,0,.08);
+  --shadow-md:0 8px 20px rgba(0,0,0,.14);
+}
+
+/* Tipografías (CDN en el HTML) */
+*{box-sizing:border-box}
+html,body{margin:0;padding:0;background:var(--bone-50);color:var(--ink-900);
+  font-family:InterVar,system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif;line-height:1.45}
+img{max-width:100%;display:block}
+
+/* ===== Shell/Login Card ===== */
+.auth-shell{
+  min-height:100vh;display:grid;place-items:center;
+  background:
+    radial-gradient(900px 300px at 70% -60px, var(--bone-200), transparent),
+    linear-gradient(180deg, #ffffff, var(--bone-50));
+}
+.auth-card{
+  width:min(420px,92vw);background:#fff;border:1px solid var(--bone-200);
+  border-radius:var(--radius-lg);box-shadow:var(--shadow-md);padding:22px
+}
+.auth-header{display:flex;align-items:center;gap:12px;margin-bottom:10px}
+.auth-header img{width:44px;height:44px}
+.auth-title{font-family:AlfaSlabOne,serif;color:var(--cowboy-brown-900);font-size:26px}
+.auth-sub{color:var(--cowboy-brown-500);font-weight:700;margin-bottom:10px}
+
+/* ===== Form ===== */
+.form-row{display:grid;gap:6px;margin:12px 0}
+.input{
+  padding:12px 14px;border:1px solid var(--bone-200);border-radius:var(--radius-md);outline:none;
+  background:#fff; color:var(--ink-900)
+}
+.input::placeholder{color:#8b766a}
+.input:focus{border-color:var(--cowboy-brown-500);box-shadow:0 0 0 3px rgba(181,110,59,.15)}
+.field{position:relative}
+.toggle-eye{
+  position:absolute;right:10px;top:50%;transform:translateY(-50%);
+  background:transparent;border:0;cursor:pointer;font-weight:800;color:var(--cowboy-brown-700)
+}
+
+.row-inline{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.helper a{color:var(--cowboy-brown-700);font-weight:700;text-decoration:none}
+.helper a:hover{text-decoration:underline}
+.footer-min{margin-top:12px;text-align:center;color:var(--cowboy-brown-500)}
+
+/* ===== Botones ===== */
+.btn{border:none;cursor:pointer;padding:12px 18px;border-radius:var(--radius-md);font-weight:700}
+.btn-primary{background:var(--cowboy-brown-700);color:#fff;box-shadow:var(--shadow-md)}
+.btn-primary:hover{background:var(--cowboy-brown-900)}
+
+/* ===== Utilidades ===== */
+.hidden{display:none}
